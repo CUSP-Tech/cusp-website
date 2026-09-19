@@ -24,6 +24,14 @@ body {
   color: #ffffff;
   overflow-x: hidden;
   cursor: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+body.loaded {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s ease;
 }
 
 /* Inter variable font class */

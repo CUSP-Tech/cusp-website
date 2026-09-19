@@ -680,8 +680,7 @@ function initApp() {
   });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initApp);
-} else {
+window.addEventListener("load", () => {
   initApp();
-}
+  document.body.classList.add("loaded");
+});
