@@ -181,7 +181,8 @@ function initApp() {
       span.style.fontFamily = '"Inter", sans-serif';
       span.style.fontOpticalSizing = "auto";
       span.dataset.char = char;
-      span.textContent = char;
+      // Use non-breaking space so flex doesn't collapse whitespace
+      span.textContent = char === " " ? "\u00A0" : char;
       el.appendChild(span);
       spans[i] = span;
     });
