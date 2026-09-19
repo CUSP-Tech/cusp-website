@@ -1,0 +1,491 @@
+---
+// Projects Section (3D Stack-Card Layout)
+---
+
+<section
+  id="projects"
+  class="bg-black overflow-hidden relative min-h-screen flex flex-col justify-center"
+>
+  <div class="absolute top-12 left-0 w-full z-20">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-end">
+      <div>
+        <h2 class="text-4xl font-bold mb-2 tracking-tighter text-white">
+          Selected Work
+        </h2>
+        <p
+          class="text-gray-400 font-mono text-xs uppercase tracking-widest"
+        >
+          Digital Portfolio &copy; <span id="footer-year">2026</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Stack Container -->
+  <div class="project-stack-container" id="stackContainer">
+    <div
+      class="max-w-7xl mx-auto px-6 grid grid-cols-12 gap-8 items-center w-full h-screen relative z-30"
+    >
+      <!-- Left: Info Panel -->
+      <div
+        class="col-span-12 md:col-span-5 relative h-[660px] project-info-container pointer-events-none md:pr-8"
+      >
+        <!-- Project 1 Info -->
+        <div
+          class="project-info absolute inset-0 flex flex-col justify-center"
+        >
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="text-cusp-accent font-mono text-sm">01 / 04</span>
+            <div class="h-[1px] w-12 bg-cusp-accent"></div>
+            <span
+              class="text-gray-500 font-mono text-xs uppercase tracking-widest"
+              >Branding / Identity</span
+            >
+          </div>
+          <h3
+            class="text-6xl md:text-7xl font-bold text-white tracking-tight mb-6"
+          >
+            Trichy Steels
+          </h3>
+          <p class="text-gray-400 text-xl leading-relaxed mb-8">
+            We transformed Trichy Steels from a traditional manufacturer into an industry powerhouse with a bold, contemporary brand identity. Our strategic redesign increased brand recognition by 340% and positioned them as the premium choice in a commoditized market. The new visual system—featuring a striking logo, cohesive brand guidelines, and impactful collateral—commands attention and builds instant trust with enterprise buyers.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Brand Strategy</span
+            >
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Visual Identity</span
+            >
+          </div>
+          <a
+            href="https://steels.mohamedabu.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/link flex items-center gap-3 text-white font-bold hover:text-cusp-accent transition-colors pointer-events-auto"
+          >
+            Explore Case Study
+            <svg
+              class="w-5 h-5 transform group-hover/link:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 2 Info -->
+        <div
+          class="project-info absolute inset-0 flex flex-col justify-center"
+        >
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="text-cusp-accent font-mono text-sm">02 / 04</span>
+            <div class="h-[1px] w-12 bg-cusp-accent"></div>
+            <span
+              class="text-gray-500 font-mono text-xs uppercase tracking-widest"
+              >SaaS / Point of Sale</span
+            >
+          </div>
+          <h3
+            class="text-6xl md:text-7xl font-bold text-white tracking-tight mb-6"
+          >
+            M2B POS
+          </h3>
+          <p class="text-gray-400 text-xl leading-relaxed mb-8">
+            RetailFlow POS revolutionizes retail operations by unifying inventory, sales, and customer data into one powerful platform. Our clients report 45% faster checkout times, 60% reduction in stockouts, and 3x increase in operational efficiency. With real-time analytics and multi-store synchronization, retailers gain complete visibility and control—turning every transaction into actionable business intelligence that drives revenue growth.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >React</span
+            >
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Node.js</span
+            >
+          </div>
+          <a
+            href="https://m2b.mohamedabu.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/link flex items-center gap-3 text-white font-bold hover:text-cusp-accent transition-colors pointer-events-auto"
+          >
+            Explore Case Study
+            <svg
+              class="w-5 h-5 transform group-hover/link:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 3 Info -->
+        <div
+          class="project-info absolute inset-0 flex flex-col justify-center"
+        >
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="text-cusp-accent font-mono text-sm">03 / 04</span>
+            <div class="h-[1px] w-12 bg-cusp-accent"></div>
+            <span
+              class="text-gray-500 font-mono text-xs uppercase tracking-widest"
+              >E-Commerce</span
+            >
+          </div>
+          <h3
+            class="text-6xl md:text-7xl font-bold text-white tracking-tight mb-6"
+          >
+            Modern Clothing
+          </h3>
+          <p class="text-gray-400 text-xl leading-relaxed mb-8">
+            Modern Clothing redefines the online fashion experience with a sleek, conversion-optimized e-commerce platform. Our intelligent size recommendation system reduced returns by 40%, while the immersive product visualization increased engagement by 65%. With seamless mobile checkout and personalized style feeds, this platform doesn't just sell clothes—it curates wardrobes that keep customers coming back for every season.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Next.js</span
+            >
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Stripe</span
+            >
+          </div>
+          <a
+            rel="noopener noreferrer"
+            href="https://chic-style-hub-flame.vercel.app/"
+            target="_blank"
+            class="group/link flex items-center gap-3 text-white font-bold hover:text-cusp-accent transition-colors pointer-events-auto"
+          >
+            Explore Case Study
+            <svg
+              class="w-5 h-5 transform group-hover/link:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Project 4 Info -->
+        <div
+          class="project-info absolute inset-0 flex flex-col justify-center"
+        >
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="text-cusp-accent font-mono text-sm">04 / 04</span>
+            <div class="h-[1px] w-12 bg-cusp-accent"></div>
+            <span
+              class="text-gray-500 font-mono text-xs uppercase tracking-widest"
+              >Sports / Booking</span
+            >
+          </div>
+          <h3
+            class="text-6xl md:text-7xl font-bold text-white tracking-tight mb-6"
+          >
+            Turf Time
+          </h3>
+          <p class="text-gray-400 text-xl leading-relaxed mb-8">
+            Turf Time transforms how sports enthusiasts book playing fields with seamless real-time availability and instant confirmation. Turf owners report 65% increase in bookings and 40% reduction in no-shows through automated reminders and secure payment processing. The intuitive mobile experience handles everything from team scheduling to payment splitting—turning empty fields into thriving community hubs while giving players the freedom to book anytime, anywhere.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >React Native</span
+            >
+            <span
+              class="px-3 py-1 bg-white/5 rounded-full text-xs font-mono text-gray-300 border border-white/5"
+              >Node.js</span
+            >
+          </div>
+          <a
+            rel="noopener noreferrer"
+            href="https://pitch-perfect0.vercel.app/home"
+            target="_blank"
+            class="group/link flex items-center gap-3 text-white font-bold hover:text-cusp-accent transition-colors pointer-events-auto"
+          >
+            Explore Case Study
+            <svg
+              class="w-5 h-5 transform group-hover/link:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Space for cards (handled by absolute positioning) -->
+      <div class="hidden md:block col-span-7"></div>
+    </div>
+
+    <!-- Cards are children of stackContainer for perspective -->
+    <div
+      class="project-card bg-gray-900 border border-white/10 rounded-2xl overflow-hidden group interactable"
+    >
+      <img
+        src="/images/projects/Branding.webp"
+        alt="Trichy Steels branding project preview"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"
+      ></div>
+    </div>
+    <div
+      class="project-card bg-gray-900 border border-white/10 rounded-2xl overflow-hidden group interactable"
+    >
+      <img
+        src="/images/projects/SaaS.webp"
+        alt="M2B POS SaaS project preview"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"
+      ></div>
+    </div>
+    <div
+      class="project-card bg-gray-900 border border-white/10 rounded-2xl overflow-hidden group interactable"
+    >
+      <img
+        src="/images/projects/E-Commerce.webp"
+        alt="Modern Clothing e-commerce project preview"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"
+      ></div>
+    </div>
+    <div
+      class="project-card bg-gray-900 border border-white/10 rounded-2xl overflow-hidden group interactable flex items-center justify-center"
+    >
+      <!-- Subtle Background -->
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-black pointer-events-none"
+      ></div>
+
+      <!-- Mobile Phone Mockup -->
+      <div
+        class="relative w-[280px] h-[500px] bg-black rounded-[3rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden transform group-hover:scale-105 transition-transform duration-700"
+      >
+        <!-- Notch -->
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-800 rounded-b-2xl z-20"
+        ></div>
+
+        <!-- Screen Content (TurfTime UI) -->
+        <div
+          class="absolute inset-0 bg-[#0a0a0a] flex flex-col p-5 pt-12 overflow-hidden"
+        >
+          <!-- Header -->
+          <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-col">
+              <span
+                class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                >Good Morning</span
+              >
+              <span
+                class="text-sm text-white text-white-light font-bold"
+                >Abu Bakkar</span
+              >
+            </div>
+            <div
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center overflow-hidden"
+            >
+              <div
+                class="w-full h-full bg-gradient-to-br from-cusp-accent to-blue-600 opacity-80"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div
+            class="w-full h-10 bg-gray-900/50 rounded-xl border border-white/10 mb-6 flex items-center px-3 gap-2 text-left"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-gray-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
+            </svg>
+            <span class="text-[10px] text-gray-500"
+              >Find a turf near you...</span
+            >
+          </div>
+
+          <!-- Categories -->
+          <div class="flex gap-3 mb-6 overflow-hidden">
+            <div
+              class="px-4 py-2 bg-cusp-accent rounded-lg text-[9px] font-bold text-white"
+            >
+              Football
+            </div>
+            <div
+              class="px-4 py-2 bg-gray-900 rounded-lg text-[9px] font-bold text-gray-400"
+            >
+              Cricket
+            </div>
+            <div
+              class="px-4 py-2 bg-gray-900 rounded-lg text-[9px] font-bold text-gray-400"
+            >
+              Tennis
+            </div>
+          </div>
+
+          <!-- Main Card -->
+          <div
+            class="relative w-full h-40 bg-gray-900 rounded-2xl border border-white/10 mb-6 overflow-hidden flex flex-col justify-end p-4 text-left"
+          >
+            <div
+              class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=400&fm=webp')] bg-cover bg-center opacity-40"
+            ></div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"
+            ></div>
+            <div class="relative z-10">
+              <div
+                class="bg-cusp-accent/90 self-start px-2 py-0.5 rounded text-[8px] font-bold text-white mb-2 inline-block"
+              >
+                TRENDING
+              </div>
+              <h4 class="text-xs font-bold text-white mb-1">
+                Champions Arena
+              </h4>
+              <div class="flex items-center gap-1">
+                <svg
+                  class="w-2.5 h-2.5 text-yellow-500"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+                <span class="text-[9px] text-gray-300"
+                  >4.9 (120 reviews)</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- List section -->
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-bold text-white"
+                >Recommended</span
+              >
+              <span class="text-[9px] text-cusp-accent">See all</span>
+            </div>
+            <div
+              class="w-full h-16 bg-gray-900 rounded-xl border border-white/5 flex p-2 gap-3 text-left"
+            >
+              <div
+                class="w-12 h-12 bg-gray-800 rounded-lg overflow-hidden"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=100&fm=webp"
+                  alt="Recommended turf booking venue"
+                  title="Turf venue preview"
+                  class="w-full h-full object-cover opacity-60"
+                  loading="lazy"
+                />
+              </div>
+              <div class="flex flex-col justify-center gap-1">
+                <div class="h-2 w-20 bg-white/10 rounded"></div>
+                <div class="h-2 w-12 bg-cusp-accent/20 rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Nav -->
+          <div
+            class="absolute bottom-0 left-0 w-full h-16 bg-black/80 backdrop-blur-md border-t border-white/5 flex justify-around items-center px-4"
+          >
+            <div class="flex flex-col items-center gap-1">
+              <svg
+                class="w-4 h-4 text-cusp-accent"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                ></path>
+              </svg>
+            </div>
+            <div class="flex flex-col items-center gap-1 opacity-30">
+              <svg
+                class="w-4 h-4 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                ></path>
+              </svg>
+            </div>
+            <div class="flex flex-col items-center gap-1 opacity-30">
+              <svg
+                class="w-4 h-4 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

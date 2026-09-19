@@ -1,0 +1,68 @@
+---
+// Header navigation with logo, theme toggle and start project CTA
+---
+
+<header>
+  <nav
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out py-6 px-6 md:px-12 flex justify-between items-center mix-blend-difference"
+  >
+    <a
+      href="#hero"
+      class="flex items-center gap-0 text-2xl font-bold tracking-tighter uppercase interactable"
+    >
+      <img
+        src="/images/file.svg"
+        alt="CUSP logo"
+        title="CUSP Technologies logo"
+        class="w-7 h-8 object-contain"
+      />
+      <span>USP.</span>
+    </a>
+
+    <div class="flex items-center gap-4">
+      <button
+        id="themeToggle"
+        type="button"
+        aria-pressed="false"
+        class="ml-4 inline-flex items-center gap-2 px-3 py-2 border border-white/20 rounded-full text-xs font-semibold hover:bg-white hover:text-black transition-all interactable"
+      >
+        <span class="sr-only">Toggle theme</span>
+        <svg
+          id="themeIconSun"
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m0-11.314L7.05 7.05m10.9 9.9 1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"
+          />
+        </svg>
+        <svg
+          id="themeIconMoon"
+          class="w-4 h-4 hidden"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
+          />
+        </svg>
+      </button>
+
+      <a
+        href="#contact"
+        class="hidden md:block px-6 py-2 border border-white/20 rounded-full text-xs font-semibold hover:bg-white hover:text-black transition-all interactable"
+      >
+        Start Project
+      </a>
+    </div>
+  </nav>
+</header>
