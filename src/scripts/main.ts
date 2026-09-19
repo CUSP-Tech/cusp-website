@@ -1,7 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./contact-form";
-import CONFIG from "./config";
 
 function initApp() {
   // 1. Custom Cursor
@@ -105,9 +104,9 @@ function initApp() {
 
   const textPressure: TextPressureConfig = {
     text: "A Quantum Leap in Digital Solutions.",
-    fontFamily: "Compressa VF",
-    fontUrl: `${CONFIG.BASE_URL}/CompressaPRO-GX.woff2`,
-    width: true,
+    fontFamily: '"Inter", sans-serif',
+    fontUrl: "",
+    width: false,
     weight: true,
     italic: true,
     alpha: false,
@@ -179,6 +178,8 @@ function initApp() {
     chars.forEach((char, i) => {
       const span = document.createElement("span");
       span.className = "inline-block";
+      span.style.fontFamily = '"Inter", sans-serif';
+      span.style.fontOpticalSizing = "auto";
       span.dataset.char = char;
       span.textContent = char;
       el.appendChild(span);
@@ -262,7 +263,9 @@ function initApp() {
           ? getAttr(d, maxDist, 0, 1).toFixed(2)
           : "1";
 
-        const newSettings = `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${italVal}`;
+        const newSettings = textPressure.width
+          ? `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${italVal}`
+          : `'wght' ${wght}, 'ital' ${italVal}`;
         if (span.style.fontVariationSettings !== newSettings) {
           span.style.fontVariationSettings = newSettings;
         }

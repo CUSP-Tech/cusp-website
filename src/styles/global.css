@@ -18,10 +18,19 @@
 
 /* Base styles */
 body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
   background-color: #050505;
   color: #ffffff;
   overflow-x: hidden;
   cursor: none;
+}
+
+/* Inter variable font class */
+.inter-var {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 
 /* Custom scrollbar */
@@ -256,6 +265,8 @@ body {
 .text-pressure span {
   position: relative;
   color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
 }
 
 /* ============================================
