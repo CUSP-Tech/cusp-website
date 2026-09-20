@@ -69,9 +69,9 @@ const techStack = [
         aria-label="Tech stack marquee"
       >
         <div
-          class="flex items-center whitespace-nowrap animate-[marquee_18s_linear_infinite]"
+          class="flex w-max shrink-0 animate-[marquee_18s_linear_infinite]"
         >
-          <div class="flex items-center gap-8 pr-8">
+          <div class="flex shrink-0 items-center gap-8 pr-8">
             {techStack.map((tech) => (
               <div class="flex items-center gap-3 px-6">
                 <div class="w-14 h-14 rounded-full bg-white/10 border border-white/10 flex items-center justify-center">
@@ -79,14 +79,14 @@ const techStack = [
                     src={`https://cdn.jsdelivr.net/npm/simple-icons/icons/${tech.icon}.svg`}
                     alt={tech.name}
                     title={tech.title}
-                    class="w-7 h-7 invert"
+                    class="h-7 w-7 shrink-0 invert"
                     loading="lazy"
                   />
                 </div>
               </div>
             ))}
           </div>
-          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <div class="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
             {techStack.map((tech) => (
               <div class="flex items-center gap-3 px-6">
                 <div class="w-14 h-14 rounded-full bg-white/10 border border-white/10 flex items-center justify-center">
@@ -94,7 +94,7 @@ const techStack = [
                     src={`https://cdn.jsdelivr.net/npm/simple-icons/icons/${tech.icon}.svg`}
                     alt={tech.name}
                     title={tech.title}
-                    class="w-7 h-7 invert"
+                    class="h-7 w-7 shrink-0 invert"
                     loading="lazy"
                   />
                 </div>
