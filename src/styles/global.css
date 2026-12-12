@@ -197,7 +197,7 @@ body.loaded {
 }
 
 /* Mobile project cards */
-@media (max-width: 768px) {
+@media (max-width: 599px) {
   .project-card {
     left: 50%;
     top: 65%;
@@ -208,6 +208,48 @@ body.loaded {
 
   .project-info-container {
     height: 440px !important;
+  }
+}
+
+/* Tablet and compact-laptop animated composition.
+   Keep the 3D stack active; tighten copy so it stays clear of the preview. */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .project-info-container {
+    height: min(660px, calc(100svh - 150px));
+    min-height: 420px;
+  }
+
+  .project-info h3 {
+    font-size: clamp(2.35rem, 5.2vw, 3.8rem) !important;
+    line-height: 0.98;
+    margin-bottom: 1rem;
+    overflow-wrap: normal;
+  }
+
+  .project-info p {
+    font-size: clamp(0.82rem, 1.45vw, 1.02rem) !important;
+    line-height: 1.55 !important;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-info > div:first-child {
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .project-info .mb-10,
+  .project-info .mb-8 {
+    margin-bottom: 1.1rem;
+  }
+
+  .project-info a {
+    font-size: 0.9rem;
+  }
+
+  .project-stack-container,
+  #projects {
+    overflow: clip;
   }
 }
 
