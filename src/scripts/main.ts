@@ -50,8 +50,8 @@ function initDeferred(): void {
   const infoBlocks = document.querySelectorAll(".project-info") as NodeListOf<HTMLElement>;
   const total = projects.length;
 
-  // Use the pinned 3D stack only when there is enough horizontal space; compact laptops use a two-column layout.
-  if (total > 0 && window.matchMedia("(min-width: 1101px)").matches) {
+  // The mobile portfolio uses normal document flow; keep the pinned 3D stack on desktop only.
+  if (total > 0 && window.matchMedia("(min-width: 769px)").matches) {
     const cardDistance = 60;
     const verticalDistance = 70;
     const skewAmount = 6;
