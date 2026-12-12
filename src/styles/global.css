@@ -95,6 +95,7 @@ body.loaded {
   overflow: visible;
 }
 
+/* Responsive card geometry keeps the animated preview at its original 45:28 ratio. */
 /* Project cards */
 .project-card {
   position: absolute;
