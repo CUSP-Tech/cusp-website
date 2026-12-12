@@ -58,7 +58,7 @@ function initDeferred(): void {
       const widthRatio = tabletOrCompactLaptop ? 0.46 : 0.56;
       return Math.min(900, Math.max(280, window.innerWidth * widthRatio));
     };
-    const getLayoutScale = (): number => Math.min(1, Math.max(0.55, getCardWidth() / 900));
+    const getLayoutScale = (): number => Math.min(1, Math.max(0.3, getCardWidth() / 900));
 
     const syncCardGeometry = (): void => {
       const cardWidth = getCardWidth();
