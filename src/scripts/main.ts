@@ -50,19 +50,35 @@ function initDeferred(): void {
   const infoBlocks = document.querySelectorAll(".project-info") as NodeListOf<HTMLElement>;
   const total = projects.length;
 
-  // The mobile portfolio uses normal document flow; keep the pinned 3D stack on desktop only.
+  // Keep the original pinned 3D stack on desktop, but scale its geometry to the viewport.
   if (total > 0 && window.matchMedia("(min-width: 769px)").matches) {
-    const cardDistance = 60;
-    const verticalDistance = 70;
     const skewAmount = 6;
+    const getCardWidth = (): number => Math.min(900, Math.max(340, window.innerWidth * 0.56));
+    const getLayoutScale = (): number => Math.min(1, Math.max(0.55, getCardWidth() / 900));
 
-    const makeSlot = (i: number, totalCards: number): Slot => ({
-      x: i * cardDistance,
-      y: -i * verticalDistance,
-      z: -i * cardDistance * 1.5,
-      zIndex: totalCards - i,
-      opacity: 1 - i * 0.25,
-    });
+    const syncCardGeometry = (): void => {
+      const cardWidth = getCardWidth();
+      const scale = cardWidth / 900;
+      const rightGap = Math.max(8, Math.min(20, window.innerWidth * 0.01));
+      document.documentElement.style.setProperty("--project-card-width", cardWidth + "px");
+      document.documentElement.style.setProperty("--project-card-left", "calc(100% - " + (cardWidth / 2) + "px - " + rightGap + "px)");
+      document.documentElement.style.setProperty("--project-card-scale", scale.toString());
+    };
+
+    const makeSlot = (i: number, totalCards: number): Slot => {
+      const scale = getLayoutScale();
+      const cardDistance = 60 * scale;
+      const verticalDistance = 70 * scale;
+      return {
+        x: i * cardDistance,
+        y: -i * verticalDistance,
+        z: -i * cardDistance * 1.5,
+        zIndex: totalCards - i,
+        opacity: 1 - i * 0.25,
+      };
+    };
+
+    syncCardGeometry();
 
     const applySlot = (card: HTMLElement, slot: Slot, skew: number): void => {
       gsap.set(card, {
@@ -96,6 +112,7 @@ function initDeferred(): void {
           end: "+=400%",
           scrub: 1,
           pin: true,
+          invalidateOnRefresh: true,
         },
       });
 
@@ -107,7 +124,7 @@ function initDeferred(): void {
 
         tl.to(
           frontCard,
-          { y: "+=600", opacity: 0, duration: 0.4, ease: "power2.inOut" },
+          { y: () => window.innerHeight * 0.85, opacity: 0, duration: 0.4, ease: "power2.inOut" },
           startTime
         ).to(
           infoBlocks[frontIndex],
@@ -123,9 +140,9 @@ function initDeferred(): void {
           tl.to(
             cardToMove,
             {
-              x: newSlot.x,
-              y: newSlot.y,
-              z: newSlot.z,
+              x: () => makeSlot(i - 1, total).x,
+              y: () => makeSlot(i - 1, total).y,
+              z: () => makeSlot(i - 1, total).z,
               zIndex: newSlot.zIndex,
               opacity: newSlot.opacity,
               duration: 0.6,
@@ -145,9 +162,9 @@ function initDeferred(): void {
         tl.to(
           frontCard,
           {
-            x: backSlot.x,
-            y: backSlot.y,
-            z: backSlot.z,
+            x: () => makeSlot(total - 1, total).x,
+            y: () => makeSlot(total - 1, total).y,
+            z: () => makeSlot(total - 1, total).z,
             zIndex: backSlot.zIndex,
             opacity: backSlot.opacity,
             duration: 0.4,
@@ -159,6 +176,16 @@ function initDeferred(): void {
         tl.to({}, { duration: 0.2 }, startTime + 0.8);
       }
     }
+
+    let resizeFrame = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        syncCardGeometry();
+        projects.forEach((card, index) => applySlot(card, makeSlot(index, total), skewAmount));
+        ScrollTrigger.refresh();
+      });
+    }, { passive: true });
   }
 
   // 4. Decrypt Text Effect
