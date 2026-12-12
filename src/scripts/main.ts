@@ -51,9 +51,13 @@ function initDeferred(): void {
   const total = projects.length;
 
   // Keep the original pinned 3D stack on desktop, but scale its geometry to the viewport.
-  if (total > 0 && window.matchMedia("(min-width: 769px)").matches) {
+  if (total > 0 && window.matchMedia("(min-width: 600px)").matches) {
     const skewAmount = 6;
-    const getCardWidth = (): number => Math.min(900, Math.max(340, window.innerWidth * 0.56));
+    const getCardWidth = (): number => {
+      const tabletOrCompactLaptop = window.innerWidth <= 1100;
+      const widthRatio = tabletOrCompactLaptop ? 0.46 : 0.56;
+      return Math.min(900, Math.max(280, window.innerWidth * widthRatio));
+    };
     const getLayoutScale = (): number => Math.min(1, Math.max(0.55, getCardWidth() / 900));
 
     const syncCardGeometry = (): void => {
