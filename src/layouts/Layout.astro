@@ -3,141 +3,45 @@ import Header from "../components/Header.astro";
 import Dock from "../components/Dock.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = "CUSP | Digital Engineering & Product Studio",
-  description = "CUSP is a digital engineering & product studio. We design, engineer, and ship high-performance digital products for teams that demand speed, resilience, and impact.",
-} = Astro.props;
-
+interface Props { title?: string; description?: string; }
+const { title = "CUSP Tech | Digital Systems for Ambitious Businesses", description = "CUSP Tech designs and builds digital experiences, commerce platforms and business systems for ambitious businesses." } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://www.cusptech.dev").toString();
 const schemaMarkup = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "CUSP Technologies",
-  alternateName: "CUSP Tech",
+  name: "CUSP Tech",
+  alternateName: "CUSP Technologies",
   url: "https://www.cusptech.dev/",
-  logo: "/images/file.svg",
-  description: description,
+  logo: "https://www.cusptech.dev/images/file.svg",
+  description,
   email: "contact@cusptech.dev",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Trichy",
-    addressRegion: "Tamil Nadu",
-    addressCountry: "IN",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-9345223552",
-    contactType: "sales",
-    email: "contact@cusptech.dev",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/mohamed-abu",
-    "https://github.com/Mohamed-Abu-Bakkar",
-    "https://medium.com/@mohamedabu.dev",
-  ],
+  address: { "@type": "PostalAddress", addressLocality: "Tiruchirappalli", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  sameAs: ["https://www.linkedin.com/company/cusp-tech/","https://github.com/CUSP-Tech"]
 };
 ---
-
 <!doctype html>
 <html lang="en" class="scroll-smooth dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>{title}</title>
-
-    <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="cusp, cusp tech, cusp technologies, mohamed faaris, mohamed abu, cusp trichy, digital engineering, product studio, software development, web development, app development, cloud solutions, AI automation, UI UX design, trichy tech company, india software company"
-    />
-    <meta name="author" content="Mohamed Faaris, Mohamed Abu - CUSP Technologies" />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/og-images/og-default.png" id="ogImage" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://www.cusptech.dev/" id="ogUrl" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CUSP" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta property="twitter:image" content="/images/og-images/og-x.png" id="twitterImage" />
-    <meta property="twitter:url" content="https://www.cusptech.dev/" id="twitterUrl" />
-
-    <link rel="canonical" href="https://www.cusptech.dev/" id="canonicalUrl" />
-
-    <!-- Schema Markup -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
-
-    <!-- Theme initialization to prevent flash -->
-    <script is:inline>
-      (function () {
-        const savedTheme = localStorage.getItem("theme");
-        const isLight = savedTheme === "light";
-        document.documentElement.classList.toggle("light", isLight);
-        document.documentElement.classList.toggle("dark", !isLight);
-      })();
-    </script>
-
-    <!-- Fonts: Inter Variable -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <style is:global>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-    </style>
-
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png" />
-    <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
-    <link rel="manifest" href="/images/favicon/site.webmanifest" />
-  </head>
-  <body class="antialiased selection:bg-cusp-accent selection:text-white">
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-cusp-accent focus:text-white focus:rounded-md"
-      >Skip to main content</a
-    >
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Header Navigation -->
-    <Header />
-
-    <!-- Dock Navigation -->
-    <Dock />
-
-    <!-- Main Content -->
-    <main id="main-content">
-      <slot />
-    </main>
-
-    <!-- Footer -->
-    <Footer />
-
-    <!-- hero.ts: critical path — cursor, theme, text-pressure, canvas.
-         Reveals the page via body.loaded once fonts are ready. -->
-    <script src="../scripts/hero.ts"></script>
-    <!-- main.ts: deferred — GSAP animations, project stack, dock, etc. -->
-    <script src="../scripts/main.ts"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title><meta name="description" content={description} />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} /><meta property="og:type" content="website" /><meta property="og:site_name" content="CUSP Tech" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
+  <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
+  <script is:inline>(function(){const t=localStorage.getItem("theme");document.documentElement.classList.toggle("light",t==="light");document.documentElement.classList.toggle("dark",t!=="light")})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style is:global>@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');</style>
+  <link rel="icon" type="image/svg+xml" href="/images/file.svg" />
+</head>
+<body class="antialiased">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="cursor-dot hidden md:block"></div><div class="cursor-outline hidden md:block"></div>
+  <Header />
+  {Astro.url.pathname === "/" && <Dock />}
+  <main id="main-content"><slot /></main>
+  <Footer />
+  <script src="../scripts/hero.ts"></script><script src="../scripts/main.ts"></script>
+</body>
 </html>
