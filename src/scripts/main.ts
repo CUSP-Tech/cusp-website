@@ -55,7 +55,7 @@ function initDeferred(): void {
     const skewAmount = 6;
     const getCardWidth = (): number => {
       const tabletOrCompactLaptop = window.innerWidth <= 1100;
-      const widthRatio = tabletOrCompactLaptop ? 0.46 : 0.56;
+      const widthRatio = tabletOrCompactLaptop ? 0.42 : 0.52;
       return Math.min(900, Math.max(280, window.innerWidth * widthRatio));
     };
     const getLayoutScale = (): number => Math.min(1, Math.max(0.3, getCardWidth() / 900));
@@ -63,7 +63,7 @@ function initDeferred(): void {
     const syncCardGeometry = (): void => {
       const cardWidth = getCardWidth();
       const scale = cardWidth / 900;
-      const rightGap = Math.max(8, Math.min(20, window.innerWidth * 0.01));
+      const rightGap = Math.max(32, Math.min(56, window.innerWidth * 0.03));
       document.documentElement.style.setProperty("--project-card-width", cardWidth + "px");
       document.documentElement.style.setProperty("--project-card-left", "calc(100% - " + (cardWidth / 2) + "px - " + rightGap + "px)");
       document.documentElement.style.setProperty("--project-card-scale", scale.toString());
