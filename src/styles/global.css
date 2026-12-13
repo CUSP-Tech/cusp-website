@@ -1402,3 +1402,136 @@ a,button,input,textarea{ -webkit-tap-highlight-color:transparent }
     margin-top:2.5rem!important;
   }
 }
+
+
+/* HERO LAYOUT QA — keep supporting labels in document flow.
+   Previously .hero-index inherited absolute bottom positioning on small
+   screens, which caused it to collide with paragraphs and CTAs. */
+.inner-hero{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-height:620px;
+  padding:clamp(150px,17vh,185px) clamp(1.5rem,8.4vw,9rem) 64px;
+  overflow:hidden;
+}
+.inner-hero:before,.inner-hero:after{pointer-events:none}
+.inner-hero>*{position:relative;z-index:1}
+.inner-hero .eyebrow{margin:0 0 .5rem}
+.inner-hero h1{
+  max-width:1000px;
+  margin:1rem 0 1.25rem;
+  text-wrap:balance;
+}
+.inner-hero>p{
+  max-width:640px;
+  margin:0 0 1.5rem;
+  line-height:1.75;
+}
+.inner-hero>.button-primary{
+  position:relative;
+  align-self:flex-start;
+  margin:0;
+  z-index:2;
+}
+.inner-hero .hero-index{
+  position:static!important;
+  inset:auto!important;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.4rem .65rem;
+  width:100%;
+  max-width:760px;
+  margin-top:clamp(1.6rem,3vw,2.6rem);
+  padding:0;
+  line-height:1.9;
+  white-space:normal;
+  transform:none!important;
+  color:#777168;
+  z-index:2;
+}
+.inner-hero .hero-index i{
+  color:var(--cusp-blue);
+  font-style:normal;
+  padding:0 .15rem;
+}
+.work-hero{
+  min-height:560px;
+  padding-bottom:64px;
+}
+.work-hero>p{margin-bottom:0}
+.work-hero .hero-index{margin-top:1.7rem}
+.contact-hero{min-height:540px}
+
+/* Tablet: scale display type down before the copy gets squeezed. */
+@media(min-width:681px) and (max-width:1000px){
+  .inner-hero{
+    min-height:590px;
+    padding:145px 6vw 58px;
+  }
+  .inner-hero h1{
+    font-size:clamp(3.2rem,8vw,5.8rem);
+    max-width:850px;
+  }
+  .inner-hero>p{
+    max-width:580px;
+    font-size:clamp(1rem,1.7vw,1.12rem);
+  }
+  .inner-hero .hero-index{
+    max-width:100%;
+    margin-top:1.5rem;
+  }
+}
+
+/* Phone: content-led height, stacked CTA and index, no absolute labels. */
+@media(max-width:680px){
+  .inner-hero,
+  .work-hero,
+  .contact-hero{
+    min-height:0;
+    padding:clamp(8.5rem,23vw,10rem) 1.25rem 3.25rem;
+    justify-content:flex-start;
+  }
+  .inner-hero h1{
+    font-size:clamp(2.75rem,11.5vw,4.5rem);
+    line-height:.96;
+    letter-spacing:-.078em;
+    margin:.9rem 0 1rem;
+    max-width:100%;
+    text-wrap:pretty;
+  }
+  .inner-hero>p{
+    max-width:38rem;
+    font-size:1rem;
+    line-height:1.68;
+    margin:0 0 1.25rem;
+  }
+  .inner-hero>.button-primary{
+    margin:0;
+    padding:13px 16px;
+  }
+  .inner-hero .hero-index{
+    margin-top:1.5rem;
+    gap:.2rem .45rem;
+    max-width:100%;
+    font-size:.57rem;
+    letter-spacing:.12em;
+    line-height:2;
+  }
+  .work-hero>p{margin-bottom:0}
+  .work-hero .hero-index{margin-top:1.35rem}
+}
+
+/* General layout safeguards across all routes. */
+*,*::before,*::after{box-sizing:border-box}
+img,video,svg{max-width:100%}
+body{overflow-x:hidden}
+main{min-width:0}
+@media(max-width:360px){
+  .inner-hero h1{font-size:clamp(2.5rem,11vw,3rem)}
+  .inner-hero{padding-left:1rem;padding-right:1rem}
+  .inner-hero .hero-index{font-size:.53rem;letter-spacing:.1em}
+}
