@@ -1,68 +1,47 @@
 ---
-// Header navigation with logo, theme toggle and start project CTA
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services/" },
+  { label: "Industries", href: "/industries/" },
+  { label: "Work", href: "/work/" },
+  { label: "About", href: "/about/" },
+  { label: "Insights", href: "/insights/" },
+];
+const current = Astro.url.pathname;
 ---
-
-<header>
-  <nav
-    class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out py-6 px-6 md:px-12 flex justify-between items-center mix-blend-difference"
-  >
-    <a
-      href="#hero"
-      class="flex items-center gap-0 text-2xl font-bold tracking-tighter uppercase interactable"
-    >
-      <img
-        src="/images/file.svg"
-        alt="CUSP logo"
-        title="CUSP Technologies logo"
-        class="w-7 h-8 object-contain"
-      />
-      <span>USP.</span>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" class="brand" aria-label="CUSP Tech home">
+      <img src="/images/file.svg" alt="" />
+      <span>CUSP<span class="brand-period">.</span></span>
     </a>
-
-    <div class="flex items-center gap-4">
-      <button
-        id="themeToggle"
-        type="button"
-        aria-pressed="false"
-        class="ml-4 inline-flex items-center gap-2 px-3 py-2 border border-white/20 rounded-full text-xs font-semibold hover:bg-white hover:text-black transition-all interactable"
-      >
-        <span class="sr-only">Toggle theme</span>
-        <svg
-          id="themeIconSun"
-          class="w-4 h-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.8"
-            d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364-1.414 1.414M7.05 16.95l-1.414 1.414m0-11.314L7.05 7.05m10.9 9.9 1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"
-          />
-        </svg>
-        <svg
-          id="themeIconMoon"
-          class="w-4 h-4 hidden"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.8"
-            d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
-          />
-        </svg>
+    <div class="nav-links">
+      {nav.map((item) => <a href={item.href} class:list={{ active: current === item.href || (item.href !== "/" && current.startsWith(item.href)) }}>{item.label}</a>)}
+    </div>
+    <div class="nav-actions">
+      <button id="themeToggle" type="button" aria-label="Toggle colour theme" aria-pressed="false" class="theme-toggle">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
       </button>
-
-      <a
-        href="#contact"
-        class="hidden md:block px-6 py-2 border border-white/20 rounded-full text-xs font-semibold hover:bg-white hover:text-black transition-all interactable"
-      >
-        Start Project
-      </a>
+      <a href="/contact/" class="nav-cta">Start a project <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </nav>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    {nav.map((item) => <a href={item.href}>{item.label}<span>↗</span></a>)}
+    <a href="/contact/" class="mobile-nav-cta">Start a project ↗</a>
+  </div>
 </header>
+<script>
+  const toggle = document.getElementById("menuToggle");
+  const menu = document.getElementById("mobileNav");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.toggleAttribute("hidden", open);
+  });
+  menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    menu.setAttribute("hidden", "");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>
