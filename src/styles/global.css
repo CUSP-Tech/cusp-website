@@ -1535,3 +1535,28 @@ main{min-width:0}
   .inner-hero{padding-left:1rem;padding-right:1rem}
   .inner-hero .hero-index{font-size:.53rem;letter-spacing:.1em}
 }
+
+
+/* Tech marquee: restore crisp icon contrast on the warm light theme. */
+#hero .animate-\\[marquee_18s_linear_infinite\\] img{
+  filter:none!important;
+  opacity:1!important;
+}
+#hero .animate-\\[marquee_18s_linear_infinite\\]>div>div{
+  background:rgba(255,255,255,.42);
+  border-color:rgba(35,31,27,.12);
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+#hero .animate-\\[marquee_18s_linear_infinite\\]>div>div:hover{
+  background:rgba(255,255,255,.78);
+  border-color:rgba(77,131,207,.38);
+  transform:translateY(-2px);
+}
+.dark #hero .animate-\\[marquee_18s_linear_infinite\\] img{
+  filter:invert(1)!important;
+  opacity:.9!important;
+}
+.dark #hero .animate-\\[marquee_18s_linear_infinite\\]>div>div{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.14);
+}
