@@ -1308,3 +1308,32 @@ a,button,input,textarea{ -webkit-tap-highlight-color:transparent }
   #projects>.absolute.top-12{padding:2.2rem 1.25rem 1.5rem}
   #projects>.absolute.top-12 h2{font-size:clamp(2.2rem,9vw,3rem)}
 }
+
+
+/* Portfolio responsive refinement: safe header clearance, deliberate right
+   gutter, and readable type at compact laptop / tablet widths. */
+#projects>.absolute.top-12{
+  padding-top:clamp(5.75rem,9vh,7.25rem);
+  padding-right:clamp(2rem,3.2vw,4rem);
+}
+#projects .project-info-container{
+  padding-right:clamp(1.5rem,2.5vw,3rem);
+}
+#projects .project-info h3{
+  font-size:clamp(3.1rem,5.2vw,5.4rem)!important;
+}
+#projects .project-info p{
+  font-size:clamp(1rem,1.12vw,1.2rem)!important;
+  line-height:1.68!important;
+  max-width:34rem;
+}
+@media(min-width:769px) and (max-width:1100px){
+  #projects>.absolute.top-12{padding-top:5.5rem;padding-left:2rem}
+  #projects .project-stack-container{height:calc(100svh - 190px);min-height:500px}
+  #projects .project-info-container{height:calc(100svh - 240px);min-height:440px;padding-right:1.1rem}
+  #projects .project-info h3{font-size:clamp(2.8rem,5vw,4rem)!important}
+  #projects .project-info p{font-size:clamp(1rem,1.55vw,1.12rem)!important;line-height:1.58!important}
+}
+@media(min-width:600px) and (max-width:768px){
+  #projects>.absolute.top-12{padding-top:5.25rem}
+}
