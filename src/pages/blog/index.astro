@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { articles } from "../../data/articles";
+const featured = articles.find((article) => article.featured) ?? articles[0];
+const latest = articles.filter((article) => article.slug !== featured.slug);
+---
+<Layout title="CUSP Journal | Ideas on retail technology and digital growth" description="Practical thinking from CUSP Tech on retail systems, digital commerce, business workflows, product design and technology decisions.">
+  <section class="journal-hero">
+    <div class="eyebrow">THE CUSP JOURNAL / IDEAS FOR BETTER BUSINESS</div>
+    <div class="journal-hero-grid">
+      <div><h1>Technology.<br/><em>With context.</em></h1><p>Clear perspectives on retail systems, digital experiences and the work behind better businesses.</p></div>
+      <div class="journal-side-note"><span>FIELD NOTES / 001—</span><p>Less noise. More useful thinking. Written for people making real decisions about how their businesses work.</p><a href="#latest-articles">Explore the journal ↓</a></div>
+    </div>
+  </section>
+  <section class="journal-featured">
+    <div class="journal-section-head"><span class="eyebrow">EDITOR'S PICK</span><span class="journal-count">01 / FEATURED</span></div>
+    <a class="journal-feature-card" href={`/blog/${featured.slug}/`}>
+      <div class="journal-feature-art"><span class="art-label">CUSP / SYSTEMS THINKING</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core">C<span>.</span></div><span class="art-bottom">BUSINESS × TECHNOLOGY</span></div>
+      <div class="journal-feature-copy"><div class="eyebrow">{featured.category} <span>·</span> {featured.readTime}</div><h2>{featured.title}</h2><p>{featured.excerpt}</p><span class="journal-read-link">Read article <b>↗</b></span><span class="journal-date">{new Date(featured.publishedAt + "T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}</span></div>
+    </a>
+  </section>
+  <section class="journal-latest" id="latest-articles">
+    <div class="journal-section-head"><div><span class="eyebrow">THE JOURNAL</span><h2>Latest <em>thinking.</em></h2></div><span class="journal-count">{articles.length.toString().padStart(2,"0")} ARTICLES</span></div>
+    <div class="journal-article-grid">
+      {latest.map((article,index)=><article class="journal-list-card"><a href={`/blog/${article.slug}/`}><div class="journal-card-top"><span class="eyebrow">{article.category}</span><span class="journal-index">0{index+2}</span></div><h3>{article.title}</h3><p>{article.excerpt}</p><div class="journal-card-bottom"><span>{article.readTime}</span><span>Read article ↗</span></div></a></article>)}
+    </div>
+  </section>
+  <section class="journal-subscribe"><div><span class="eyebrow">A BETTER WAY TO THINK ABOUT TECH</span><h2>Useful ideas.<br/><em>No inbox noise.</em></h2><p>Follow the journal for practical perspectives from the CUSP team.</p></div><a class="button-primary" href="https://www.linkedin.com/company/cusp-tech/" target="_blank" rel="noreferrer">Follow CUSP on LinkedIn ↗</a></section>
+</Layout>
