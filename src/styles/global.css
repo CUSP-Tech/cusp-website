@@ -1337,3 +1337,35 @@ a,button,input,textarea{ -webkit-tap-highlight-color:transparent }
 @media(min-width:600px) and (max-width:768px){
   #projects>.absolute.top-12{padding-top:5.25rem}
 }
+
+
+/* Fixed navigation must read as a solid layer, never as content bleeding
+   through it. Keep the portfolio safely below the header while scrolling. */
+.site-header{
+  z-index:200!important;
+  background:#f2eee7!important;
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+  box-shadow:0 1px 0 rgba(35,31,27,.12);
+}
+.dark .site-header{
+  background:#101114!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.12);
+}
+#projects{
+  scroll-margin-top:96px;
+}
+#projects>.absolute.top-12{
+  padding-top:clamp(7.25rem,12vh,9rem)!important;
+}
+#projects .project-stack-container{
+  margin-top:clamp(1.25rem,3vh,2.5rem);
+}
+@media(max-width:680px){
+  #projects>.absolute.top-12{
+    padding-top:6.5rem!important;
+  }
+  #projects .project-stack-container{
+    margin-top:1rem;
+  }
+}
