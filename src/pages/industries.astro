@@ -9,6 +9,6 @@ const sectors=[
 ---
 <Layout title="Industries | CUSP Tech" description="CUSP Tech builds digital commerce, operations and customer systems for retail, manufacturing, services, sports and events.">
 <section class="inner-hero"><div class="eyebrow">WHO WE WORK WITH / 02</div><h1>Built around the<br/><em>real work of business.</em></h1><p>Different industries have different pressures. We start with the workflow, customer and commercial reality—not a one-size-fits-all software package.</p><a class="button-primary" href="/contact/">Tell us about your business ↗</a></section>
-<section class="industry-list">{industries.map(i=><article class="industry-row"><div class="industry-no">{i.n}</div><div><span class="eyebrow">INDUSTRY FOCUS</span><h2>{i.name}</h2><h3>{i.line}</h3></div><div class="industry-detail"><p>{i.body}</p><ul>{i.cap.map(c=><li>{c}</li>)}</ul></div></article>)}</section>
+<section class="industry-list">{sectors.map(i=><article class="industry-row"><div class="industry-no">{i.n}</div><div><span class="eyebrow">INDUSTRY FOCUS</span><h2>{i.name}</h2><h3>{i.line}</h3></div><div class="industry-detail"><p>{i.body}</p><ul>{i.cap.map(c=><li>{c}</li>)}</ul></div></article>)}</section>
 <section class="closing-cta"><span class="eyebrow">YOUR WORKFLOW IS UNIQUE</span><h2>Your industry is the context.<br/><em>Your business is the brief.</em></h2><a class="button-primary" href="/contact/">Explore a solution ↗</a></section>
 </Layout>
