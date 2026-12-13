@@ -1369,3 +1369,36 @@ a,button,input,textarea{ -webkit-tap-highlight-color:transparent }
     margin-top:1rem;
   }
 }
+
+
+/* Give the portfolio stack a clear ending before the next section link.
+   The animated cards can extend beyond their visual centre, so reserve real
+   space after the stack instead of letting the CTA sit directly underneath. */
+#projects{
+  padding-bottom:clamp(6rem,11vh,9rem)!important;
+}
+#projects .project-stack-container{
+  margin-bottom:clamp(4.5rem,9vh,7rem)!important;
+}
+#projects>.max-w-7xl.mx-auto.px-6.mt-10{
+  margin-top:clamp(2rem,5vh,4rem)!important;
+  padding-bottom:clamp(2rem,4vh,3rem);
+  position:relative;
+  z-index:5;
+}
+@media(min-width:769px){
+  #projects .project-stack-container{
+    min-height:680px;
+  }
+}
+@media(max-width:768px){
+  #projects{
+    padding-bottom:5rem!important;
+  }
+  #projects .project-stack-container{
+    margin-bottom:2rem!important;
+  }
+  #projects>.max-w-7xl.mx-auto.px-6.mt-10{
+    margin-top:2.5rem!important;
+  }
+}
