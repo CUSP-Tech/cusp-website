@@ -1,0 +1,30 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { articles } from "../../data/articles";
+export function getStaticPaths() {
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const canonical = `https://www.cusptech.dev/blog/${article.slug}/`;
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: article.title,
+  description: article.excerpt,
+  datePublished: article.publishedAt,
+  dateModified: article.publishedAt,
+  author: { "@type": "Organization", name: "CUSP Tech", url: "https://www.cusptech.dev/" },
+  publisher: { "@type": "Organization", name: "CUSP Tech", url: "https://www.cusptech.dev/" },
+  mainEntityOfPage: canonical
+};
+---
+<Layout title={`${article.title} | CUSP Journal`} description={article.excerpt}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <article class="journal-post">
+    <div class="journal-post-top"><a href="/blog/">← Back to journal</a><span class="eyebrow">{article.category}</span></div>
+    <header class="journal-post-header"><div class="eyebrow">CUSP JOURNAL / {article.readTime}</div><h1>{article.title}</h1><p class="journal-post-excerpt">{article.excerpt}</p><div class="journal-byline"><span>By CUSP Tech Editorial</span><span>{new Date(article.publishedAt + "T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"})}</span></div></header>
+    <div class="journal-post-art"><span class="art-label">CUSP / {article.category.toUpperCase()}</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-core">C<span>.</span></div><span class="art-bottom">BUSINESS × TECHNOLOGY</span></div>
+    <div class="journal-post-layout"><aside class="journal-post-aside"><span class="eyebrow">IN THIS ARTICLE</span><ol>{article.sections.map((section,index)=><li><a href={`#section-${index+1}`}>{section.heading}</a></li>)}</ol><a class="journal-back-small" href="/blog/">All journal articles ↗</a></aside><div class="journal-prose"><p class="journal-lead">{article.intro}</p>{article.sections.map((section,index)=><section id={`section-${index+1}`}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map(item=><li>{item}</li>)}</ul>}</section>)}<div class="journal-takeaway"><span class="eyebrow">THE TAKEAWAY</span><p>{article.takeaway}</p></div><div class="journal-post-end"><span>Written by CUSP Tech</span><a href="/contact/">Have a challenge to solve? Let's talk ↗</a></div></div></div>
+  </article>
+  <section class="journal-more"><span class="eyebrow">KEEP EXPLORING</span><h2>More useful <em>thinking.</em></h2><div class="journal-more-grid">{articles.filter((item)=>item.slug!==article.slug).slice(0,2).map(item=><a href={`/blog/${item.slug}/`}><span class="eyebrow">{item.category}</span><h3>{item.title}</h3><span>Read article ↗</span></a>)}</div></section>
+</Layout>
